@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Scribe: A Framework for Continuous Testing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .flow-box {
+            border: 2px solid;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .flow-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .arrow {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <!--
+    Chosen Color Palette: Energetic & Playful
+    #00A6A6 (Teal)
+    #F28F3B (Orange)
+    #E84855 (Red)
+    #71495D (Purple)
+    #2E294E (Dark Blue)
+
+    Narrative Plan:
+    1.  Header: Title and brief introduction to the AI Scribe and the need for rigorous testing.
+    2.  Section 1: The AI Processing Pipeline. A visual flowchart explaining the three core steps.
+    3.  Section 2: Deconstructing the F1 Score. Explaining Precision, Recall, and the F1 score itself with simple charts.
+    4.  Section 3: The Composite F1 Score. A chart showing how a single, weighted KPI is derived.
+    5.  Section 4: The Clinical Safety Gate. A high-impact section emphasizing the 100% accuracy requirement for critical data.
+    6.  Section 5: Ensuring Test Diversity. A bubble chart visualizing the need for varied test cases.
+    7.  Section 6: The MLOps CI/CD Pipeline. A flowchart illustrating the automated continuous testing process.
+    8.  Footer: Concluding remarks on the benefits of this framework.
+
+    Visualization Choices:
+    - AI Pipeline Flowchart: Goal: Organize. Chosen Viz: HTML/CSS Flowchart. Justification: Clearly shows the sequential process without using prohibited SVG/Mermaid JS.
+    - F1 Score Explanation: Goal: Inform. Chosen Viz: Donut Charts (Chart.js). Justification: Simple, effective way to show proportions for Precision and Recall.
+    - Composite F1 Score: Goal: Compare/Composition. Chosen Viz: Stacked Bar Chart (Chart.js). Justification: Effectively shows how different weighted components contribute to a whole score.
+    - Clinical Safety Gate: Goal: Inform. Chosen Viz: Big Number & Icons (HTML/Unicode). Justification: Creates a high-impact, memorable focal point for a critical requirement.
+    - Test Case Diversity: Goal: Organize/Relationships. Chosen Viz: Bubble Chart (Chart.js). Justification: Visually represents multiple categories and their relative importance in a single view.
+    - MLOps Pipeline: Goal: Organize. Chosen Viz: HTML/CSS Flowchart. Justification: Best method to illustrate a complex, cyclical process according to the NO SVG/Mermaid JS rule.
+
+    Confirmation: NEITHER Mermaid JS NOR SVG were used anywhere in this output. All diagrams are built with structured HTML and Tailwind CSS. All charts are rendered on HTML Canvas elements via Chart.js.
+    -->
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#2E294E] mb-2">AI Scribe: A Framework for Continuous
+                Testing</h1>
+            <p class="text-lg text-[#71495D]">Ensuring clinical accuracy and patient safety through a robust, automated
+                evaluation pipeline.</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#2E294E] mb-4">The AI Processing Pipeline</h2>
+                <p class="text-gray-600 mb-6">The AI Scribe transforms clinical conversations into structured medical
+                    notes through a three-step process. Errors in any step can cascade, making isolated and end-to-end
+                    testing essential.</p>
+                <div class="flex flex-col md:flex-row items-center justify-around space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="text-center">
+                        <div
+                            class="flow-box p-4 rounded-lg w-48 h-32 flex items-center justify-center text-center border-[#00A6A6] text-[#00A6A6]">
+                            <p class="font-semibold">Step 1: Voice-to-Text Transcription</p>
+                        </div>
+                    </div>
+                    <div class="arrow text-[#71495D] transform rotate-90 md:rotate-0">→</div>
+                    <div class="text-center">
+                        <div
+                            class="flow-box p-4 rounded-lg w-48 h-32 flex items-center justify-center text-center border-[#F28F3B] text-[#F28F3B]">
+                            <p class="font-semibold">Step 2: Text-to-Medical Note Generation</p>
+                        </div>
+                    </div>
+                    <div class="arrow text-[#71495D] transform rotate-90 md:rotate-0">→</div>
+                    <div class="text-center">
+                        <div
+                            class="flow-box p-4 rounded-lg w-48 h-32 flex items-center justify-center text-center border-[#E84855] text-[#E84855]">
+                            <p class="font-semibold">Step 3: LLM Validation & Consistency Check</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#2E294E] mb-4">Deconstructing the F1 Score</h2>
+                <p class="text-gray-600 mb-6">The F1 Score is our core metric, providing a balanced measure of a model's
+                    performance by combining Precision and Recall. This is vital in healthcare where both false
+                    positives and false negatives carry significant risk.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <div class="chart-container h-48 sm:h-64">
+                            <canvas id="precisionChart"></canvas>
+                        </div>
+                        <p class="text-center font-semibold text-[#00A6A6] mt-2">Precision</p>
+                        <p class="text-center text-sm text-gray-500">Of all items we predicted, how many were correct?
+                        </p>
+                    </div>
+                    <div>
+                        <div class="chart-container h-48 sm:h-64">
+                            <canvas id="recallChart"></canvas>
+                        </div>
+                        <p class="text-center font-semibold text-[#F28F3B] mt-2">Recall</p>
+                        <p class="text-center text-sm text-gray-500">Of all correct items available, how many did we
+                            find?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#2E294E] mb-4">The Composite F1 Score: A Unified KPI</h2>
+                <p class="text-gray-600 mb-6">We combine metrics from each pipeline step into a single, weighted
+                    Composite F1 Score. This business-aligned KPI reflects overall system quality, with weights assigned
+                    based on clinical criticality.</p>
+                <div class="chart-container">
+                    <canvas id="compositeF1Chart"></canvas>
+                </div>
+            </div>
+
+            <div
+                class="md:col-span-2 bg-gradient-to-r from-[#E84855] to-[#f06a75] text-white rounded-lg shadow-lg p-8 text-center">
+                <h2 class="text-3xl font-extrabold mb-4">The Clinical Safety Gate</h2>
+                <p class="text-lg mb-6">For patient safety, an average score is not enough. A dedicated, zero-tolerance
+                    check is performed on critical medical elements. Failure here stops deployment, regardless of the
+                    overall F1 score.</p>
+                <div class="flex justify-center items-center space-x-8">
+                    <div class="flex flex-col items-center">
+                        <span class="text-6xl font-black">100%</span>
+                        <span class="font-semibold">Required Accuracy</span>
+                    </div>
+                    <div class="text-left">
+                        <p class="flex items-center text-lg"><span class="text-2xl mr-2">💊</span> Medications</p>
+                        <p class="flex items-center text-lg"><span class="text-2xl mr-2">❗</span> Allergies</p>
+                        <p class="flex items-center text-lg"><span class="text-2xl mr-2">🩺</span> Diagnoses</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#2E294E] mb-4">Ensuring Test Case Diversity</h2>
+                <p class="text-gray-600 mb-6">A robust model must perform well across a wide range of real-world
+                    scenarios. Our test suites are built to cover diverse patient demographics, complaint types, and
+                    encounter complexities to identify and mitigate bias.</p>
+                <div class="chart-container">
+                    <canvas id="diversityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#2E294E] mb-4">MLOps: The Automated Testing Pipeline</h2>
+                <p class="text-gray-600 mb-6">Continuous Integration, Testing, and Delivery (CI/CT/CD) form the backbone
+                    of our quality assurance. This automated MLOps pipeline ensures every change is rigorously validated
+                    before it reaches production.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="flow-box p-4 rounded-lg w-full h-24 flex items-center justify-center border-[#00A6A6] text-[#00A6A6]">
+                            <p class="font-semibold">Data & Model Versioning</p>
+                        </div>
+                        <div class="arrow text-[#71495D] mt-2">↓</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="flow-box p-4 rounded-lg w-full h-24 flex items-center justify-center border-[#F28F3B] text-[#F28F3B]">
+                            <p class="font-semibold">Continuous Integration (CI)</p>
+                        </div>
+                        <div class="arrow text-[#71495D] mt-2">↓</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="flow-box p-4 rounded-lg w-full h-24 flex items-center justify-center border-[#E84855] text-[#E84855]">
+                            <p class="font-semibold">Continuous Testing (CT)</p>
+                        </div>
+                        <div class="arrow text-[#71495D] mt-2">↓</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="flow-box p-4 rounded-lg w-full h-24 flex items-center justify-center border-[#71495D] text-[#71495D]">
+                            <p class="font-semibold">Continuous Delivery (CD)</p>
+                        </div>
+                        <div class="arrow text-[#71495D] mt-2">↓</div>
+                    </div>
+                    <div class="md:col-span-4 flex justify-center">
+                        <div
+                            class="flow-box p-4 rounded-lg w-full md:w-1/2 h-24 flex items-center justify-center border-[#2E294E] text-[#2E294E]">
+                            <p class="font-semibold">Continuous Monitoring & Retraining</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500">
+            <p>This automated framework enables rapid innovation while upholding the highest standards of quality and
+                patient safety.</p>
+        </footer>
+    </div>
+
+    <script>
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const sharedChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        const colors = {
+            teal: '#00A6A6',
+            orange: '#F28F3B',
+            red: '#E84855',
+            purple: '#71495D',
+            darkBlue: '#2E294E',
+            gray: '#E5E7EB'
+        };
+
+        new Chart(document.getElementById('precisionChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['True Positives', 'False Positives'],
+                datasets: [{
+                    data: [85, 15],
+                    backgroundColor: [colors.teal, colors.gray],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                }]
+            },
+            options: { ...sharedChartOptions }
+        });
+
+        new Chart(document.getElementById('recallChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['True Positives', 'False Negatives'],
+                datasets: [{
+                    data: [90, 10],
+                    backgroundColor: [colors.orange, colors.gray],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                }]
+            },
+            options: { ...sharedChartOptions }
+        });
+
+        const compositeF1Labels = ['ASR Transcription', 'Entity Extraction', 'Medical Coding', 'LLM Validation'].map(wrapLabel);
+        new Chart(document.getElementById('compositeF1Chart'), {
+            type: 'bar',
+            data: {
+                labels: compositeF1Labels,
+                datasets: [{
+                    label: 'Weighted Score Contribution',
+                    data: [10, 30, 50, 10],
+                    backgroundColor: [colors.teal, colors.orange, colors.red, colors.purple],
+                }]
+            },
+            options: {
+                ...sharedChartOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        stacked: true,
+                        title: { display: true, text: 'Contribution to Composite Score (%)' }
+                    },
+                    y: {
+                        stacked: true
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('diversityChart'), {
+            type: 'bubble',
+            data: {
+                datasets: [
+                    { label: 'Complaint Types', data: [{ x: 20, y: 30, r: 25 }], backgroundColor: colors.teal },
+                    { label: 'Patient Demographics', data: [{ x: 40, y: 60, r: 20 }], backgroundColor: colors.orange },
+                    { label: 'Encounter Complexity', data: [{ x: 70, y: 40, r: 30 }], backgroundColor: colors.red },
+                    { label: 'Procedure Combinations', data: [{ x: 50, y: 15, r: 15 }], backgroundColor: colors.purple },
+                    { label: 'Acoustic Environments', data: [{ x: 85, y: 65, r: 18 }], backgroundColor: colors.darkBlue }
+                ]
+            },
+            options: {
+                ...sharedChartOptions,
+                plugins: {
+                    legend: { display: true, position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.dataset.label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { display: false },
+                    y: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
